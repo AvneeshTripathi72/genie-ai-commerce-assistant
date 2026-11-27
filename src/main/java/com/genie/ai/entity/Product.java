@@ -1,20 +1,35 @@
 package com.genie.ai.entity;
 
-import javax.persistence.*;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
 
+/**
+ * JPA entity representing an e-commerce product in the catalog.
+ */
 @Entity
 public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;  // ✅ This is the primary key
+    private Long id;
 
     private String name;
     private String category;
     private double price;
     private String description;
 
-    // ✅ Getters and Setters (Important for Hibernate)
+    public Product() {
+    }
+
+    public Product(String name, String category, double price, String description) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
+        this.description = description;
+    }
+
     public Long getId() {
         return id;
     }
